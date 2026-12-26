@@ -30,6 +30,7 @@ import { WarehouseFilterSwitch, hasWarehouseFilter } from "@/components/warehous
 import { playAlert, playMessage, setSoundOn, useSoundOn } from "@/lib/alert-sound";
 import { USE_MOCK } from "@/lib/config";
 import { inApp, useAppPath, useAppRouter } from "@/lib/app-path";
+import { withoutBase } from "@/lib/base-path";
 import { setCurrency, setCurrencyContext, subscribeCurrency, currencyVersion, wantedCurrency } from "@/lib/currency";
 import { useFmt } from "@/lib/i18n";
 import { flushQueue, setSimulatedOffline, useOffline, useQueue, isSimulatedOffline } from "@/lib/offline";
@@ -109,7 +110,7 @@ function Loaded({ user, children }: { user: User; children: ReactNode }) {
       if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-      const href = a.getAttribute("href") ?? "";
+      const href = withoutBase(a.getAttribute("href") ?? "");
       const to = inApp(prefix, href);
       if (to === href) return;
       e.preventDefault();

@@ -6,7 +6,11 @@ import type { NextConfig } from "next";
 // builds, and `npm run build:pages` sets STATIC_EXPORT=true. `npm run dev` stays a normal Next server.
 const staticExport = process.env.CF_PAGES === "1" || process.env.STATIC_EXPORT === "true";
 
+// GitHub Pages serves the site from a folder (/warehouse-management-system): scripts/github-pages.mjs sets it. "" elsewhere.
+const basePath = process.env.PAGES_BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
+  ...(basePath ? { basePath } : {}),
   ...(staticExport
     ? {
         output: "export" as const,
@@ -14,7 +18,7 @@ const nextConfig: NextConfig = {
         trailingSlash: true,
         // The Cloudflare site runs on the demo data (kept in each visitor's browser) unless the
         // NEXT_PUBLIC_USE_MOCK variable says otherwise (set it to "false" with the real backend).
-        env: { NEXT_PUBLIC_USE_MOCK: process.env.NEXT_PUBLIC_USE_MOCK ?? "true" },
+        env: { NEXT_PUBLIC_USE_MOCK: process.env.NEXT_PUBLIC_USE_MOCK ?? "true", NEXT_PUBLIC_BASE_PATH: basePath },
       }
     : {}),
   // Partial pre-rendering needs a Next server: on with `npm run dev` / `next start`, off in the static export.

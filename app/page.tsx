@@ -17,6 +17,7 @@ import { homeOf, useSession } from "@/lib/auth";
 import { useFmt } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { usePublicRules } from "@/lib/use-rules";
+import { withBase } from "@/lib/base-path";
 
 export default function LandingPage() {
   const { tr, lang } = useFmt();
@@ -57,7 +58,7 @@ export default function LandingPage() {
             <div className="relative">
               <WordReveal text={tr("هل أنت مستعد لتوديع الدفاتر؟", "Ready to say goodbye to notebooks?")} className="text-3xl font-bold sm:text-5xl" />
               <p className="mx-auto mt-4 max-w-xl text-muted">{tr("صاحب محل؟ ادخل إلى حسابك، واطّلع على أسعارك الخاصة، واطلب، وتابع كشف حسابك في أي وقت.", "A shop owner? Log in, see your own prices, order, and follow your statement any time.")}</p>
-              <a href="/client" target="_blank" rel="noopener" className="mx-auto mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-action hover:underline">
+              <a href={withBase("/client")} target="_blank" rel="noopener" className="mx-auto mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-action hover:underline">
                 <Store className="size-4" /> {tr("لماذا يطلب أصحاب المحلات من النهرين؟", "Why do shop owners order from Al-Nahrain?")}
               </a>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -144,7 +145,7 @@ function Header({ enter, enterLabel }: { enter: string; enterLabel: string }) {
         <div className="flex items-center gap-2">
           {/* The shop owners' landing page is their app (/client), opened in a new tab. */}
           <a
-            href="/client"
+            href={withBase("/client")}
             target="_blank"
             rel="noopener"
             aria-label={tr("لأصحاب المحلات", "For shop owners")}
@@ -154,7 +155,7 @@ function Header({ enter, enterLabel }: { enter: string; enterLabel: string }) {
           </a>
           {/* The reps' landing page is their app (/driver), opened in a new tab too. */}
           <a
-            href="/driver"
+            href={withBase("/driver")}
             target="_blank"
             rel="noopener"
             aria-label={tr("للمندوبين", "For reps")}

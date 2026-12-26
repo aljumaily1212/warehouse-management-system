@@ -14,6 +14,7 @@ import { BrandName, LogoMark } from "@/components/logo";
 import { LanguageSwitch } from "@/components/switches";
 import { homeOf, rememberNext, useSession } from "@/lib/auth";
 import { inApp } from "@/lib/app-path";
+import { withBase, withoutBase } from "@/lib/base-path";
 import { useFmt } from "@/lib/i18n";
 import { useToast } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -315,7 +316,7 @@ const standalone = () => window.matchMedia("(display-mode: standalone)").matches
 const WINDOW_KEY = "nahrain.window";
 if (typeof window !== "undefined" && window.matchMedia("(display-mode: standalone)").matches) {
   try {
-    const first = window.location.pathname.split("/")[1];
+    const first = withoutBase(window.location.pathname).split("/")[1];
     if (new URLSearchParams(window.location.search).get("app") === "1" && (first === "client" || first === "driver")) sessionStorage.setItem(WINDOW_KEY, first);
   } catch {}
 }
@@ -423,7 +424,7 @@ function InstallSheet({ app, onClose }: { app: AppKind; onClose: () => void }) {
     if (device !== "desktop") return;
     let alive = true;
     // This app's page, for the phone (the same address the computer uses: online, or on the same network).
-    import("qrcode").then((QR) => QR.toString(`${window.location.origin}/${app}`, { type: "svg", margin: 1, color: { dark: "#0b0c0e", light: "#ffffff" } }).then((svg) => alive && setQr(svg)));
+    import("qrcode").then((QR) => QR.toString(`${window.location.origin}${withBase(`/${app}`)}`, { type: "svg", margin: 1, color: { dark: "#0b0c0e", light: "#ffffff" } }).then((svg) => alive && setQr(svg)));
     return () => {
       alive = false;
     };
@@ -471,7 +472,7 @@ function InstallSheet({ app, onClose }: { app: AppKind; onClose: () => void }) {
       >
         <div className="flex items-start gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element -- a small fixed icon from /public */}
-          <img src={`/apps/${app}-192.png`} alt="" width={56} height={56} className="size-14 rounded-2xl" />
+          <img src={withBase(`/apps/${app}-192.png`)} alt="" width={56} height={56} className="size-14 rounded-2xl" />
           <div className="min-w-0 flex-1">
             <p className="text-lg font-bold">{tr("حمّل التطبيق على جهازك", "Get the app on your device")}</p>
             <p className="text-sm text-white/60">{app === "client" ? tr("تطبيق أصحاب المحلات", "The shop owners' app") : tr("تطبيق المندوبين", "The reps' app")}</p>
@@ -520,7 +521,7 @@ function WrongWindowSheet({ app, inside, onClose }: { app: AppKind; inside: AppK
   const { main } = IDENTITY[app];
   const other = inside === "client" ? tr("تطبيق المحلات", "the shops' app") : tr("تطبيق المندوبين", "the reps' app");
   const mineName = app === "client" ? tr("تطبيق المحلات", "the shops' app") : tr("تطبيق المندوبين", "the reps' app");
-  const link = typeof window === "undefined" ? `/${app}` : `${window.location.origin}/${app}`;
+  const link = typeof window === "undefined" ? `/${app}` : `${window.location.origin}${withBase(`/${app}`)}`;
   const steps = [
     tr(`في نافذة ${other} هذه افتح القائمة ⋮ أعلى اليمين، واختر «إلغاء التثبيت» (نسخته القديمة كانت تغطي الموقع كله).`, `In this window of ${other}, open the ⋮ menu at the top and choose “Uninstall” (its old version covered the whole site).`),
     tr("افتح Chrome العادي، وادخل إلى صفحة كل تطبيق، واضغط «حمّل التطبيق».", "Open Chrome itself, go to each app's page, and press “Download the app”."),
@@ -590,7 +591,7 @@ export function InstallCard({ app }: { app: AppKind }) {
       className="mx-auto flex max-w-2xl scroll-mt-28 flex-col items-center gap-5 rounded-[28px] border border-white/10 bg-white/[0.04] p-6 text-center sm:flex-row sm:text-start"
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- a small fixed icon from /public */}
-      <img src={`/apps/${app}-192.png`} alt="" width={80} height={80} className="size-20 shrink-0 rounded-[22px] shadow-xl" />
+      <img src={withBase(`/apps/${app}-192.png`)} alt="" width={80} height={80} className="size-20 shrink-0 rounded-[22px] shadow-xl" />
       <div className="flex-1">
         <p className="text-lg font-bold">{tr("ضعه على شاشة جوالك", "Put it on your home screen")}</p>
         <p className="mt-1 text-sm text-white/65">{tr("يُفتح من أيقونته كأي تطبيق، بلا متجر ولا تحميل كبير، ويعمل على أي جوال.", "It opens from its own icon like any app, with no store and no big download, on any phone.")}</p>

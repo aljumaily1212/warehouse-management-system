@@ -10,6 +10,7 @@
 //    closed too (docs/backend.md).
 import { useSyncExternalStore } from "react";
 import { api } from "@/lib/api";
+import { withBase, withoutBase } from "@/lib/base-path";
 
 const KEY = "nahrain.phone-notify";
 const subs = new Set<() => void>();
@@ -40,7 +41,7 @@ export function usePhoneNotify(): PhoneNotifyState {
 }
 
 function register() {
-  return navigator.serviceWorker.register("/sw.js", { scope: "/" });
+  return navigator.serviceWorker.register(withBase("/sw.js"), { scope: withBase("/") });
 }
 
 /** Turn them on (asks the phone's permission) or off. Returns the state after. */
@@ -61,10 +62,10 @@ export async function setPhoneNotify(on: boolean): Promise<PhoneNotifyState> {
         await api.savePushSubscription(sub.toJSON() as { endpoint: string; keys: { p256dh: string; auth: string } }).catch(() => {});
       }
       // A first one, so the person sees what they look like.
-      await notifyPhone({ title: "النهرين", body: "ستصلك الإشعارات على هاتفك هكذا.", url: location.pathname, tag: "hello" }, true);
+      await notifyPhone({ title: "النهرين", body: "ستصلك الإشعارات على هاتفك هكذا.", url: withoutBase(location.pathname), tag: "hello" }, true);
     } else {
       localStorage.setItem(KEY, "off");
-      const reg = await navigator.serviceWorker.getRegistration("/");
+      const reg = await navigator.serviceWorker.getRegistration(withBase("/"));
       const sub = await reg?.pushManager?.getSubscription();
       if (sub) {
         await api.deletePushSubscription(sub.endpoint).catch(() => {});
@@ -81,7 +82,7 @@ export async function notifyPhone(n: { title: string; body?: string; url?: strin
   if (read() !== "on") return;
   if (!always && document.visibilityState === "visible") return;
   try {
-    const reg = (await navigator.serviceWorker.getRegistration("/")) ?? (await register());
+    const reg = (await navigator.serviceWorker.getRegistration(withBase("/"))) ?? (await register());
     const sw = reg.active ?? (await navigator.serviceWorker.ready).active;
     sw?.postMessage({ type: "show", ...n });
   } catch {}

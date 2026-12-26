@@ -152,6 +152,7 @@ import { layoutOf, zoneOfItem } from "./warehouse-layout";
 import { unitName } from "../units";
 import { zcInit, zcInquiry, zcReadReturn, zcToOurs } from "../zaincash";
 import { currentLocale } from "../boot";
+import { withBase } from "../base-path";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const db0 = () => loadDb(() => makeSeed());
@@ -2046,7 +2047,7 @@ export const mockApi: Api = {
     if (made.provider !== "zaincash" || made.gateway_id || made.status !== "created") return made;
     // ZainCash: opened at ZainCash (its sandbox) — what the real backend does on the server. The customer comes
     // back to our page with the payment's id (ZainCash adds its own ?token=… after it).
-    const back = `${window.location.origin}${input.return_url.startsWith("/") && !input.return_url.startsWith("//") ? input.return_url : "/"}`;
+    const back = `${window.location.origin}${withBase(input.return_url.startsWith("/") && !input.return_url.startsWith("//") ? input.return_url : "/")}`;
     let opened: { transactionId: string; redirectUrl: string };
     try {
       opened = await zcInit({

@@ -20,6 +20,7 @@ import { FieldInput } from "@/components/custom-fields";
 import { HealthCards, useHealth } from "@/components/health";
 import { homeOf } from "@/lib/auth";
 import { useFmt } from "@/lib/i18n";
+import { withBase } from "@/lib/base-path";
 import { saveSite, useSite } from "@/lib/site";
 import { useLoad } from "@/lib/use-load";
 import { cn } from "@/lib/utils";
@@ -161,7 +162,7 @@ function HomeCard({ title, value, hint, onClick, href }: { title: string; value:
   );
   const cls = "box-row block rounded-2xl border border-line bg-card p-5 text-start transition hover:border-primary";
   return href ? (
-    <a href={href} className={cls}>
+    <a href={withBase(href)} className={cls}>
       {body}
     </a>
   ) : (

@@ -6,11 +6,14 @@
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
+// A page or a picture of the site ("/orders/5"), from the folder the site lives in (its root, usually).
+const inSite = (path) => new URL(path.replace(/^\//, ""), self.registration.scope).href;
+
 function show(n) {
   return self.registration.showNotification(n.title || "النهرين", {
     body: n.body || "",
-    icon: "/apps/client-192.png",
-    badge: "/apps/client-192.png",
+    icon: inSite("/apps/client-192.png"),
+    badge: inSite("/apps/client-192.png"),
     tag: n.tag,
     renotify: !!n.tag,
     dir: "rtl",
@@ -35,10 +38,10 @@ self.addEventListener("push", (e) => {
 
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || "/", self.location.origin).href;
+  const url = inSite((e.notification.data && e.notification.data.url) || "/");
   e.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
-      const same = list.find((c) => c.url.startsWith(self.location.origin));
+      const same = list.find((c) => c.url.startsWith(self.registration.scope));
       if (same) return same.focus().then((c) => (c && "navigate" in c ? c.navigate(url) : c));
       return self.clients.openWindow(url);
     }),

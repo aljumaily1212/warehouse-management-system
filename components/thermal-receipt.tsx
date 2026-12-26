@@ -8,6 +8,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Printer, ReceiptText } from "lucide-react";
 import { Button, Dialog, Segmented } from "@/components/ui";
 import { useFmt } from "@/lib/i18n";
+import { withBase } from "@/lib/base-path";
 
 export type Paper = "80" | "58";
 
@@ -136,7 +137,7 @@ function ReceiptDialog({ data, company, onClose }: { data: ReceiptData; company:
   useEffect(() => {
     let alive = true;
     import("qrcode").then((QR) =>
-      QR.toString(new URL(data.qr, window.location.origin).href, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#000000", light: "#ffffff" } }).then((svg) => alive && setQr(svg)),
+      QR.toString(new URL(withBase(data.qr), window.location.origin).href, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#000000", light: "#ffffff" } }).then((svg) => alive && setQr(svg)),
     );
     return () => {
       alive = false;

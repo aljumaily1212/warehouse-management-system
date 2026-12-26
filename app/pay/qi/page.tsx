@@ -13,6 +13,7 @@ import { demoGateway } from "@/lib/api/mock";
 import type { OnlineStatus } from "@/lib/api/types";
 import { USE_MOCK } from "@/lib/config";
 import { useFmt } from "@/lib/i18n";
+import { withBase } from "@/lib/base-path";
 
 // Qi's sandbox also uses a fixed code for its 3-D Secure step (the bank's SMS check).
 const DEMO_CODE = "123123";
@@ -42,7 +43,7 @@ function Gateway() {
     setStep("busy");
     try {
       // Like the real gateway: send the customer back to the shop's site, with the payment id.
-      window.location.assign(await demoGateway.finish(id, outcome));
+      window.location.assign(withBase(await demoGateway.finish(id, outcome)));
     } catch (e) {
       setError(errorText(e, tr));
       setStep("card");

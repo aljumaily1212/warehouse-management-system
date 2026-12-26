@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { canOpen, pageTitle } from "./nav";
 import { SortArea, SortItem, toggleIn } from "./sortable";
 import { grantsOf } from "@/lib/api/advanced";
+import { withBase } from "@/lib/base-path";
 
 // ---------- Button ----------
 
@@ -299,7 +300,7 @@ function ownClick(e: React.MouseEvent) {
 
 /** Open a row's page: here, or in a new tab with Ctrl, ⌘ or the mouse wheel (as a real link does). */
 function openFor(e: React.MouseEvent, href: string, push: (href: string) => void) {
-  if (e.ctrlKey || e.metaKey || e.button === 1) window.open(href, "_blank");
+  if (e.ctrlKey || e.metaKey || e.button === 1) window.open(withBase(href), "_blank");
   else push(href);
 }
 

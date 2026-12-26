@@ -9,6 +9,7 @@ import { Button, Dialog } from "@/components/ui";
 import { useAppRouter } from "@/lib/app-path";
 import { useFmt } from "@/lib/i18n";
 import { forgetUnsaved, hasUnsaved } from "@/lib/unsaved";
+import { withoutBase } from "@/lib/base-path";
 
 export function UnsavedGuard() {
   const { tr } = useFmt();
@@ -28,7 +29,7 @@ export function UnsavedGuard() {
       if (!href.startsWith("/") || href === window.location.pathname + window.location.search) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      setLeaveTo(href);
+      setLeaveTo(withoutBase(href)); // the router adds the folder again
     };
     window.addEventListener("beforeunload", onUnload);
     window.addEventListener("click", onClick, true);

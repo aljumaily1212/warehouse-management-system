@@ -6,13 +6,14 @@ import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { useFmt } from "@/lib/i18n";
 import { Eyebrow, WordReveal, rise } from "./shared";
+import { withBase } from "@/lib/base-path";
 
 export function PhoneApps() {
   const { tr } = useFmt();
   const apps = [
     {
       href: "/client",
-      icon: "/apps/client-192.png",
+      icon: withBase("/apps/client-192.png"),
       t: tr("تطبيق أصحاب المحلات", "The shop owners' app"),
       b: tr("اطلب بأسعارك، وتابع شحنتك على الخريطة، وكشف حسابك في جيبك.", "Order at your prices, follow your shipment on the map, your statement in your pocket."),
       cta: tr("افتح تطبيق المحلات", "Open the shops' app"),
@@ -20,7 +21,7 @@ export function PhoneApps() {
     },
     {
       href: "/driver",
-      icon: "/apps/driver-192.png",
+      icon: withBase("/apps/driver-192.png"),
       t: tr("تطبيق المندوبين", "The reps' app"),
       b: tr("جولة اليوم على الخريطة، ومسح الشحنات، والتسليم برمز صاحب المحل.", "Today's trip on the map, scanning shipments, and delivery with the shop owner's PIN."),
       cta: tr("افتح تطبيق المندوبين", "Open the reps' app"),

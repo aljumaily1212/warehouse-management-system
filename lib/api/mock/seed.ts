@@ -29,6 +29,7 @@ import { weekDayOf } from "./visits";
 import { schedulePrice } from "./price-schedule";
 import { addShowcase } from "./seed-showcase";
 import type { NoOrderReason, Visit, WeekDay } from "../types";
+import { withBase } from "../../base-path";
 
 export const DEMO_PASSWORD = "123456";
 
@@ -143,7 +144,7 @@ export function makeSeed(now = new Date()): Db {
       category,
       barcode: `6260${String(1000000 + i * 7919).slice(-7)}`,
       // Its picture: drawn for the demo (public/products), a package of its kind with its name and brand.
-      image: `/products/item-${i + 1}.svg`,
+      image: withBase(`/products/item-${i + 1}.svg`),
       pieces_per_carton: ppc,
       min_stock: ppc * (i % 5 === 0 ? 40 : 15),
       commission_percent: commission,

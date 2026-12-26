@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:pages": "cross-env STATIC_EXPORT=true next build && node scripts/flatten-segments.mjs out",
+    "build:github": "cross-env STATIC_EXPORT=true PAGES_BASE_PATH=/warehouse-management-system next build && node scripts/flatten-segments.mjs out && node scripts/github-pages.mjs out /warehouse-management-system",
     "realtime": "node realtime/server.mjs",
     "start": "next start",
     "lint": "eslint"

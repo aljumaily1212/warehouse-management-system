@@ -5,6 +5,7 @@
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui";
 import { useFmt } from "@/lib/i18n";
+import { withBase } from "@/lib/base-path";
 
 /** wa.me wants the number in international form, digits only. */
 export function waPhone(phone?: string) {
@@ -19,7 +20,7 @@ export function openWhatsApp(text: string, phone?: string) {
 }
 
 /** The page's own address, to put in the message (opens the same page for whoever may see it). */
-export const pageLink = (path: string) => (typeof window === "undefined" ? path : `${window.location.origin}${path}`);
+export const pageLink = (path: string) => (typeof window === "undefined" ? path : `${window.location.origin}${withBase(path)}`);
 
 export function ShareWhatsApp({ text, phone, label, size }: { text: () => string; phone?: string; label?: string; size?: "sm" }) {
   const { tr } = useFmt();

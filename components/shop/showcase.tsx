@@ -17,6 +17,7 @@ import type { Item } from "@/lib/api/types";
 import { useFmt } from "@/lib/i18n";
 import { firstUnit, offerOn } from "@/lib/units";
 import { cn, today } from "@/lib/utils";
+import { withBase } from "@/lib/base-path";
 
 // The sparks: the same places every time (no random in drawing).
 const SPARKS = Array.from({ length: 14 }, (_, i) => ({ left: (i * 37) % 100, size: 3 + ((i * 7) % 5), delay: (i * 0.73) % 6, dur: 6 + ((i * 5) % 5) }));
@@ -65,7 +66,7 @@ export function Showcase() {
     setTimeout(() => setBurst((b) => (b === i ? null : b)), 900);
   }
   async function share(it: Item) {
-    const url = `${window.location.origin}/client/search?item=${it.id}`;
+    const url = `${window.location.origin}${withBase(`/client/search?item=${it.id}`)}`;
     try {
       if (navigator.share) await navigator.share({ title: name(it), text: name(it), url });
       else {

@@ -14,6 +14,7 @@ import { useTheme } from "@/lib/theme";
 import { useFmt } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { ROUTE, mapStyle } from "./style";
+import { withBase } from "@/lib/base-path";
 
 export type LatLng = { lat: number; lng: number };
 
@@ -174,7 +175,7 @@ export function CityMap({
         if (dead || !box.current || map.current) return;
         lib.current = ml;
         // Arabic names: joined letters, right to left (the plugin is ours, loaded once, only when needed).
-        if (ml.getRTLTextPluginStatus() === "unavailable") ml.setRTLTextPlugin("/vendor/mapbox-gl-rtl-text.min.js", true).catch(() => {});
+        if (ml.getRTLTextPluginStatus() === "unavailable") ml.setRTLTextPlugin(withBase("/vendor/mapbox-gl-rtl-text.min.js"), true).catch(() => {});
         const start = center ?? markers[0] ?? KARBALA;
         const m = new ml.Map({
           container: box.current,

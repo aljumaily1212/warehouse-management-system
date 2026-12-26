@@ -38,6 +38,7 @@ import {
   startOnline,
   updateOrder,
 } from "./rules";
+import { withBase } from "../../base-path";
 
 /** A photo of packages at a shop's door (a small drawing as a PNG; the real one is the delivery rep's photo). */
 const DOOR_PHOTO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAACQCAIAAADRMPOnAAABzElEQVR42u3cIQ6DMBSAYW6F3UWmyOwcGjuzQ3CBnQMxuWTXQSAmCayhr+VL/gMU+uUhmtJ835O0u8YrEEACSAAJIAkgASSABJAEkAASQAJIAkgACSABJAEUoOuljRxAAAEEEEACSAABBBBAAAEkgAQQQAABBBBAAAEkgAQQQAABBBBAAkgAAQQQQAABJIAEEEAAAQQQQAJIABUF6HnvYgZQMYA+rz5aAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBNCexscQM4BMIBMIIIAAAggggAAKfJsCoJMCmsbb/wEEEEAAAQQQQAABBBBA4QFluWkPUFWAkqx80zMCBBBAAAEEEEAAAQRQUkDHB1A9gA7YvOwrBwgggAACCCCAAAIIIIAAqvg+1+oNL4BMIBMIIIAAKhRQls8oQCaQCQQQQFsB1XQkmfCwFqCl1S0GCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAdMb/AwHEDUAAASSABBBASh1AAkgACSABJAEkgASQAJIAEkACSABJAAkgASSAJIAEkAASQAJIAkgACSABJAEkgASQAJIAEkACSABJv2a/wQVkg38paAAAAABJRU5ErkJggg==";
@@ -93,8 +94,8 @@ export function addShowcase(db: Db, now: Date, ctx: { at: (daysAgo: number, hour
   run("the manager's customization: banners, profiles, a custom field, rules, an app", () => {
     const site = fullSite(db.custom);
     const banners: ShopBanner[] = [
-      { id: "b1", image: "/banners/rice-week.svg", title: "أسبوع الرز", title_en: "Rice week", sub: "أفضل أسعار الرز البسمتي والعنبر", link: { kind: "category", value: "حبوب ورز" }, active: true },
-      { id: "b2", image: "/banners/new-oils.svg", title: "زيوت الفرات", title_en: "Al-Furat oils", sub: "زيت دوار الشمس وزيت الذرة", link: { kind: "brand", value: "زيوت الفرات" }, active: true },
+      { id: "b1", image: withBase("/banners/rice-week.svg"), title: "أسبوع الرز", title_en: "Rice week", sub: "أفضل أسعار الرز البسمتي والعنبر", link: { kind: "category", value: "حبوب ورز" }, active: true },
+      { id: "b2", image: withBase("/banners/new-oils.svg"), title: "زيوت الفرات", title_en: "Al-Furat oils", sub: "زيت دوار الشمس وزيت الذرة", link: { kind: "brand", value: "زيوت الفرات" }, active: true },
     ];
     const profiles: Profile[] = [
       { id: "auditor", name: "مدقق حسابات", name_en: "Auditor", description: "يرى الحسابات ولا يغيّر شيئاً", role: "accountant", denied: ["/expenses"], limits: {}, read_only: true },

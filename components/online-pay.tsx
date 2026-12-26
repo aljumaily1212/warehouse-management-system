@@ -19,6 +19,7 @@ import { useLoad } from "@/lib/use-load";
 import { cn } from "@/lib/utils";
 import { onlineStatusLabel } from "./pay-method";
 import { useRules } from "@/lib/use-rules";
+import { withBase } from "@/lib/base-path";
 
 /** `order`: paying for one delivered order (the delivery rep's door request, or the shop owner's own choice):
  *  the amount starts at what it asks, and the gateway brings him back to that order's page. */
@@ -49,7 +50,7 @@ function PayCard({ customer, order }: { customer: Customer; order?: { id: number
       const back = order ? `/orders/${order.id}` : "/statement";
       const p = await api.startOnlinePayment({ customer_id: customer.id, amount, provider, key: newClientRef(), return_url: inApp(prefix, back), ...(order ? { order_id: order.id } : {}) });
       // The card is typed on the gateway's page, never on our site.
-      window.location.assign(p.form_url);
+      window.location.assign(withBase(p.form_url));
     } catch (e) {
       setError(e instanceof ApiError && e.errors?.amount ? e.errors.amount : errorText(e, tr));
       setBusy(null);

@@ -13,6 +13,10 @@ Arabic first (right to left) with full English, light and dark themes, and two i
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
+### [▶ Open the live demo](https://aljumaily1212.github.io/warehouse-management-system/)
+
+No sign-up: choose **Log in**, then press any demo person.
+
 [Screenshots](#screenshots) · [Try it](#try-it) · [Features](#features) · [How it is built](#how-it-is-built)
 
 </div>
@@ -98,7 +102,10 @@ PostgreSQL) is a separate project and is not included here.
 
 ## Try it
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+**In the browser:** open the [live demo](https://aljumaily1212.github.io/warehouse-management-system/) and choose **Log in**. **Everything runs on sample data
+kept in your own browser**: no backend, no sign-up, and nothing you change affects anyone else.
+
+**On your computer:** you need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
 git clone https://github.com/aljumaily1212/warehouse-management-system.git
@@ -108,8 +115,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Open http://localhost:3000 and choose **Log in**. **Everything runs on sample data kept in your own browser**: no backend,
-no sign-up, and nothing you change affects anyone else.
+Then open http://localhost:3000. It is the same demo.
 
 The login page has a one-tap button for each demo person. You can also type the phone number, with the password `123456`:
 
@@ -219,7 +225,8 @@ docs/           the backend contract, the live updates protocol, the phone apps'
 
 ## Quality
 
-- `npm run lint` and `npm run build` (with the TypeScript check) pass.
+- Every push to `main` runs ESLint and the build with its TypeScript check, then updates the live demo
+  ([workflow](.github/workflows/demo.yml)).
 - Lighthouse gives 100 for accessibility, best practices and SEO on the four public pages (landing, login and the two
   phone apps' pages), with both phone and desktop settings. Measured on 26 December 2026 on a local production build.
 
@@ -230,6 +237,7 @@ docs/           the backend contract, the live updates protocol, the phone apps'
 | `npm run dev` | The development server at http://localhost:3000 |
 | `npm run build`, then `npm start` | A production build on a Next.js server |
 | `npm run build:pages` | A static copy of the site in `out/`, for hosts such as Cloudflare Pages |
+| `npm run build:github` | The same static copy for GitHub Pages, where the live demo runs |
 | `npm run lint` | ESLint |
 | `npm run realtime` | A small local WebSocket server, to try live updates between devices |
 
